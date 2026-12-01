@@ -9,7 +9,7 @@ steps:
   - uses: actions/checkout@v4
   - uses: drawmeanelephant/zig-zouave@main
     with:
-      version: '0.15.2'
+      version: '0.17.1'
   - run: zig build test
 ```
 
@@ -26,7 +26,8 @@ directory. If there is no such field, it installs the latest tagged release.
 | `cache-size-limit` | `2048` | Size limit in MiB; an oversized restored cache is cleared. `0` disables the limit. |
 | `use-tool-cache` | `''` | `true` uses `$RUNNER_TOOL_CACHE`; `false` uses `$RUNNER_TEMP`. Empty defaults to `false` on GitHub-hosted runners, `true` otherwise. |
 
-Supports Linux and macOS on x86_64 and aarch64, and Windows on x86_64.
+Supports Linux, macOS, and Windows on x86_64 and aarch64 when the selected
+Zig release provides an archive for the runner.
 Requires `bash`, `curl`, `jq`, and a SHA-256 utility (`sha256sum` or
 `shasum`). The archive is extracted with `tar` (or Windows PowerShell).
 

@@ -29,7 +29,6 @@ case "${RUNNER_ARCH:-}" in
   ARM64) arch=aarch64 ;;
   *) die "Unsupported runner architecture: ${RUNNER_ARCH:-unset}" ;;
 esac
-[[ "$os" != windows || "$arch" == x86_64 ]] || die "Only x86_64 Windows is supported"
 platform="$arch-$os"
 
 if [[ "$os" == windows ]]; then
